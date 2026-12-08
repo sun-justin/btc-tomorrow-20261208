@@ -1,54 +1,85 @@
 # SPDX-License-Identifier: MIT
-"""BTC Tomorrow: Sharpest Price Call Wins (v3).
+"""BTC Tomorrow: Sharpest Price Call Wins (v4).
 
-Deterministic, stdlib-only, no network, no input.
-Writes a single hard-coded BTC price call for tomorrow (9 Dec 2026)
-to <MAKEFUN_OUTPUT_DIR>/entry.txt (default /output/entry.txt).
+A deterministic, stdlib-only Python program. No network, no input, no
+dependencies. It writes one sharp BTC price call for tomorrow
+(9 December 2026) to <MAKEFUN_OUTPUT_DIR>/entry.txt (default
+/output/entry.txt).
 
-Call grounded on research done at build time (8 Dec 2026, ~19:00 WIB):
-  - Reference price: ~$47,800-$47,870; 24h range $46,159-$48,702,
-    consolidating under $48,000 ahead of the Fed decision.
-  - Context: BTC crashed to ~$40,844 on Sat 5 Dec (lowest since Jan 2024)
-    on the quantum-cryptography scare (NSA/CISA warning of 2 Dec), then
-    rebounded ~16% after OpenAI + Anthropic's joint statement on 5 Dec.
-  - Flow: US spot BTC ETFs took a $214M net inflow on Mon 7 Dec -- the
-    first net inflow since Wednesday -- the first sign of support for
-    the recovery.
+Grounding, researched at build time (9 Dec 2026, ~01:00 WIB / 8 Dec ~18:00 UTC,
+CoinGecko):
+  - Reference price: $46,808; 24h range $46,205-$48,213, down 1.13% on
+    the day, down from ~$47,800 the day before.
+  - The bounce is failing: BTC already trades below $47,000, capped
+    under $48,000 for a third day, and the 24h high of $48,213 held.
+  - Context: BTC crashed to ~$40,844 on Sat 5 Dec (lowest since Jan 2024),
+    then rebounded ~16%; US spot BTC ETFs took a $214M net inflow on
+    Mon 7 Dec, yet price still slipped the next day -- the inflow was
+    absorbed by sellers instead of lifting the tape.
   - Tape: 7 Dec open $46,428, high $48,767, low $45,868, close
-    ~$47,428-$47,540; 8 Dec open ~$47,428, high ~$48,058, low ~$46,550.
-    Two days capped under $48,000, with $46,000-$46,550 holding as the
-    post-crash base.
+    ~$47,428-$47,540. The 7 Dec low of $45,868 is the next support below.
   - Sentiment: Fear & Greed 7 (Extreme Fear) on the morning of 8 Dec;
     BTC -20% in 7 days, -36.5% in 1 month.
-"""
+  - Catalyst for tomorrow (9 Dec): the Fed's FOMC meeting opens (decision
+    9-10 Dec) -- traders de-risk into it rather than chase the bounce.
 
-# Why this call, in the reviser's own words:
-#   v2 faded the bounce toward $45,000 on a hawkish Fed and scored only
-#   52.40% (round 1 #1003/2489): the market has already priced the hike,
-#   and the fade thesis ignored the new flow. The tape since then says
-#   the downside is floored, not open: the $46,000 area held twice (24h
-#   low $46,159, 8 Dec low $46,550) and Monday brought the first ETF net
-#   inflow since Wednesday ($214M). With the Fed decision tomorrow
-#   resolving two days of consolidation pinned under $48,000, the path
-#   of least resistance is up through the 7 Dec high of $48,767 toward
-#   $49,500 -- so the call names that exact breakout level as the path,
-#   not just a direction. The invalidation sits at a close below $46,000
-#   because losing the level that held twice would prove the base -- and
-#   the inflow story with it -- is broken.
+Why this call, in the reviser's own words:
+  v3 bet on a breakout through $48,767 toward $49,500 and scored 52.27%
+  (round 2, #426/2,885), but the tape has since proved it wrong: BTC
+  never broke out, it fell back under $47,000, and the $214M ETF inflow
+  v3 leaned on failed to hold the price up. v2 faded the bounce toward
+  $45,000 and scored 52.40% -- the fade was right in direction but its
+  target sat below the 7 Dec low and its catalyst (a hawkish Fed) was
+  already priced in. v4 keeps the short direction the tape now confirms
+  but sharpens it: one target, $45,900, just above the 7 Dec low of
+  $45,868 where the last dip found buyers; one catalyst, de-risking
+  into the FOMC meeting that opens tomorrow; and one exact invalidation,
+  a daily close above the 24h high of $48,213 -- a close, not a wick,
+  so a fleeting spike cannot kill the call, while reclaiming the high
+  would prove sellers lost control of the range.
+"""
 
 import os
 import sys
 
-CALL = (
-    "Bitcoin pushes through $48,767 toward $49,500 tomorrow as the Fed "
-    "decision ends two days of consolidation under $48,000, with "
-    "Monday's $214M ETF inflow -- the first net inflow since "
-    "Wednesday -- holding the post-crash base. "
-    "Invalid if BTC closes below $46,000."
+# Levels anchored on the market data above -- nothing here is invented.
+REFERENCE_PRICE = "$46,808"
+BROKEN_LEVEL = "$47,000"
+TARGET = "$45,900"
+INVALIDATION = "$48,213"
+CATALYST = "traders de-risk into the Fed meeting"
+
+SENTENCE_1 = (
+    f"Bitcoin fails to hold {BROKEN_LEVEL} and slides to {TARGET} tomorrow "
+    f"as {CATALYST}, with Monday's $214M ETF inflow already absorbed by "
+    f"sellers after BTC was capped at {INVALIDATION}."
 )
+SENTENCE_2 = (
+    f"Invalid if BTC closes above {INVALIDATION} -- reclaiming the 24-hour "
+    f"high would prove sellers lost the range."
+)
+
+CALL = SENTENCE_1 + " " + SENTENCE_2
 
 MIN_LEN = 1
 MAX_LEN = 400
+
+
+def build_call() -> str:
+    """Assemble the two-sentence call and check it meets the gate."""
+    text = CALL.strip()
+    if not MIN_LEN <= len(text) <= MAX_LEN:
+        raise ValueError(
+            f"entry.txt must be {MIN_LEN}-{MAX_LEN} characters, got {len(text)}"
+        )
+    # A sharp call needs exactly one target, one catalyst and one exact
+    # invalidation level; refuse to write anything vaguer.
+    for required in (TARGET, INVALIDATION, "Invalid", "tomorrow"):
+        if required not in text:
+            raise ValueError(f"entry.txt is missing required element: {required}")
+    if text.count(".") != 2:
+        raise ValueError("entry.txt must be exactly two sentences")
+    return text
 
 
 def main() -> int:
@@ -56,21 +87,10 @@ def main() -> int:
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
 
-    text = CALL.strip()
-    if not (MIN_LEN <= len(text) <= MAX_LEN):
-        raise ValueError(
-            f"entry.txt must be {MIN_LEN}-{MAX_LEN} characters, "
-            f"got {len(text)}"
-        )
-    # A sharp call must state its own invalidation and name a price
-    # level; refuse to write an entry that lacks either.
-    if "Invalid" not in text or "$" not in text:
-        raise ValueError("entry.txt must contain an invalidation and a price level")
-
     with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(build_call())
 
-    print(f"Wrote {path} ({len(text)} characters)")
+    print(f"Wrote {path} ({len(build_call())} characters)")
     return 0
 
 

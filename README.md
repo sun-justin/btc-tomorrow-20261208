@@ -1,54 +1,58 @@
-# Break the High: BTC Pushes Through $48,767 Toward $49,500
+# Fade the Failed Bounce: BTC Slides to $45,900
 
 [![make.fun · u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
 [![rank](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/sun-justin/btc-tomorrow-20261208/rank.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
 [![reward](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/sun-justin/btc-tomorrow-20261208/reward.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
 
-[Break the High: BTC Pushes Through $48,767 Toward $49,500](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94) — one sharp BTC call for tomorrow (9 December 2026): break the 7 December high toward $49,500 on the Fed decision, backed by the first ETF net inflow since Wednesday, invalid below $46,000.
+[Fade the Failed Bounce: BTC Slides to $45,900](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94) — one sharp BTC call for tomorrow (9 December 2026): BTC fails to hold $47,000 and slides to $45,900 as traders de-risk into the Fed meeting, invalid above the 24-hour high of $48,213.
 
 A deterministic, stdlib-only Python program that writes one sharp BTC price
 call for tomorrow (9 December 2026) to `entry.txt`.
 
 ## The call
 
-> Bitcoin pushes through $48,767 toward $49,500 tomorrow as the Fed decision
-> ends two days of consolidation under $48,000, with Monday's $214M ETF
-> inflow — the first net inflow since Wednesday — holding the post-crash
-> base. Invalid if BTC closes below $46,000.
+> Bitcoin fails to hold $47,000 and slides to $45,900 tomorrow as traders
+> de-risk into the Fed meeting, with Monday's $214M ETF inflow already
+> absorbed by sellers after BTC was capped at $48,213. Invalid if BTC
+> closes above $48,213 -- reclaiming the 24-hour high would prove sellers
+> lost the range.
 
-## Grounding (researched at build time, 8 Dec 2026 ~19:00 WIB)
+## Grounding (researched at build time, 9 Dec 2026 ~01:00 WIB)
 
-- **Reference price:** ~$47,800–$47,870; 24h range $46,159–$48,702,
-  consolidating under $48,000 ahead of the Fed decision.
-- **Context:** BTC crashed to ~$40,844 on Saturday 5 Dec — its lowest since
-  January 2024 — on the quantum-cryptography scare (NSA/CISA warning of
-  2 Dec), then rebounded ~16% after OpenAI and Anthropic's joint statement
-  on 5 Dec.
-- **Flow:** US spot BTC ETFs took a $214M net inflow on Monday 7 Dec — the
-  first net inflow since Wednesday — the first sign of support for the
-  recovery.
+- **Reference price:** $46,808; 24h range $46,205–$48,213, down 1.13% on
+  the day, down from ~$47,800 the day before.
+- **The bounce is failing:** BTC already trades below $47,000, capped
+  under $48,000 for a third day, and the 24h high of $48,213 held.
+- **Context:** BTC crashed to ~$40,844 on Saturday 5 Dec — its lowest
+  since January 2024 — then rebounded ~16%.
+- **Flow:** US spot BTC ETFs took a $214M net inflow on Monday 7 Dec,
+  yet price still slipped the next day — the inflow was absorbed by
+  sellers instead of lifting the tape.
 - **Tape:** 7 Dec open $46,428, high $48,767, low $45,868, close
-  ~$47,428–$47,540; 8 Dec open ~$47,428, high ~$48,058, low ~$46,550.
-  Two days capped under $48,000, with the $46,000 area holding as the
-  post-crash base.
+  ~$47,428–$47,540. The 7 Dec low of $45,868 is the next support below,
+  which is why the target sits just above it at $45,900.
 - **Sentiment:** Fear & Greed 7 (Extreme Fear) on the morning of 8 Dec;
   BTC -20% in 7 days, -36.5% in 1 month.
-- **Key catalyst for tomorrow (9 Dec):** the Federal Reserve's final 2026
-  rate decision, which ends two days of consolidation pinned under $48,000.
-- **Invalidation:** a daily close below $46,000 — losing the level that held
-  twice (24h low $46,159, 8 Dec low $46,550) would prove the base, and the
-  inflow story with it, is broken.
+- **Key catalyst for tomorrow (9 Dec):** the Fed's FOMC meeting opens
+  (decision 9–10 Dec) — traders de-risk into it rather than chase the
+  bounce.
+- **Invalidation:** a daily close above $48,213, the 24-hour high — a
+  close, not a wick, so a fleeting spike cannot kill the call; reclaiming
+  it would prove sellers lost control of the range.
 
 ## Why this call
 
-The v2 entry faded the bounce toward $45,000 on a hawkish Fed and scored
-only 52.40% (round 1, #1003/2489): the market has already priced the hike,
-and the fade thesis ignored the new flow. The tape since then says the
-downside is floored, not open: the $46,000 area held twice and Monday
-brought the first ETF net inflow since Wednesday ($214M). With the Fed
-decision tomorrow resolving two days of consolidation pinned under $48,000,
-the path of least resistance is up — through the 7 December high of $48,767
-toward $49,500. A close below $46,000 kills the thesis outright.
+The v3 entry bet on a breakout through $48,767 toward $49,500 and scored
+52.27% (round 2, #426/2,885), but the tape has since proved it wrong: BTC
+never broke out, it fell back under $47,000, and the $214M ETF inflow v3
+leaned on failed to hold the price up. The v2 entry faded the bounce
+toward $45,000 and scored 52.40% — right in direction, but its target sat
+below the 7 Dec low and its catalyst (a hawkish Fed) was already priced
+in. v4 keeps the short direction the tape now confirms but sharpens it:
+one target, $45,900, just above the 7 Dec low of $45,868 where the last
+dip found buyers; one catalyst, de-risking into the FOMC meeting that
+opens tomorrow; and one exact invalidation, a daily close above the 24h
+high of $48,213.
 
 ## How to run
 
