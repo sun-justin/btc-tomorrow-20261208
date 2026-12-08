@@ -1,45 +1,54 @@
-[![BTC Tomorrow: Sharpest Price Call Wins](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94.svg)](https://make.fun/c/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
-[![Rank](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/sun-justin/btc-tomorrow-20261208/rank.svg)](https://make.fun/c/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
-[![Reward](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/sun-justin/btc-tomorrow-20261208/reward.svg)](https://make.fun/c/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
+# Break the High: BTC Pushes Through $48,767 Toward $49,500
 
-# BTC Tomorrow: Sharpest Price Call Wins
+[![make.fun · u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
+[![rank](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/sun-justin/btc-tomorrow-20261208/rank.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
+[![reward](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/sun-justin/btc-tomorrow-20261208/reward.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
+
+[Break the High: BTC Pushes Through $48,767 Toward $49,500](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94) — one sharp BTC call for tomorrow (9 December 2026): break the 7 December high toward $49,500 on the Fed decision, backed by the first ETF net inflow since Wednesday, invalid below $46,000.
 
 A deterministic, stdlib-only Python program that writes one sharp BTC price
 call for tomorrow (9 December 2026) to `entry.txt`.
 
 ## The call
 
-> Bitcoin falls from $47,800 toward $45,000 tomorrow as the Fed's expected
-> 25bp hike and hawkish 2027 guidance crush the oversold bounce off the
-> $40,844 quantum-scare low. Invalid if BTC closes above $50,000.
+> Bitcoin pushes through $48,767 toward $49,500 tomorrow as the Fed decision
+> ends two days of consolidation under $48,000, with Monday's $214M ETF
+> inflow — the first net inflow since Wednesday — holding the post-crash
+> base. Invalid if BTC closes below $46,000.
 
-## Grounding (researched at build time, 8 Dec 2026 morning WIB)
+## Grounding (researched at build time, 8 Dec 2026 ~19:00 WIB)
 
-- **Reference price:** ~$47,800 (CoinGlass $47,854 at 07:35 UTC+8;
-  Bybit/CoinGecko $47,797; BTC briefly broke above $48,000 per PANews).
-- **Context:** BTC crashed to $40,844 on Saturday 5 Dec — its lowest since
+- **Reference price:** ~$47,800–$47,870; 24h range $46,159–$48,702,
+  consolidating under $48,000 ahead of the Fed decision.
+- **Context:** BTC crashed to ~$40,844 on Saturday 5 Dec — its lowest since
   January 2024 — on the quantum-cryptography scare (NSA/CISA warning of
   2 Dec), then rebounded ~16% after OpenAI and Anthropic's joint statement
-  on 5 Dec that the weaknesses pose no immediate threat to the public.
-  Worst weekly slide (-23%) since June 2022; US spot BTC ETFs saw ~$1.8B
-  net outflows last week after a record ~$6.2B in November.
+  on 5 Dec.
+- **Flow:** US spot BTC ETFs took a $214M net inflow on Monday 7 Dec — the
+  first net inflow since Wednesday — the first sign of support for the
+  recovery.
+- **Tape:** 7 Dec open $46,428, high $48,767, low $45,868, close
+  ~$47,428–$47,540; 8 Dec open ~$47,428, high ~$48,058, low ~$46,550.
+  Two days capped under $48,000, with the $46,000 area holding as the
+  post-crash base.
+- **Sentiment:** Fear & Greed 7 (Extreme Fear) on the morning of 8 Dec;
+  BTC -20% in 7 days, -36.5% in 1 month.
 - **Key catalyst for tomorrow (9 Dec):** the Federal Reserve's final 2026
-  rate decision — markets widely expect a 25bp hike to 4.00–4.25%, so the
-  market reaction hinges on the Fed's 2027 guidance (FXStreet, 7 Dec 2026).
-- **Invalidation:** a daily close above $50,000 — the first major
-  psychological level of the recovery — kills the fade-the-bounce thesis.
+  rate decision, which ends two days of consolidation pinned under $48,000.
+- **Invalidation:** a daily close below $46,000 — losing the level that held
+  twice (24h low $46,159, 8 Dec low $46,550) would prove the base, and the
+  inflow story with it, is broken.
 
 ## Why this call
 
-The rebound off the $40,844 low was relief, not conviction: it came from
-reassurance that the quantum scare poses no immediate threat, and it ran
-out of steam just below $48,000. That is the classic shape of an oversold
-bounce — fast, news-driven, and thin underneath. Into that fragility walks
-the Fed's 9 December decision, where a widely expected 25bp hike plus
-hawkish guidance for 2027 is exactly the sort of catalyst that punishes
-weak hands. So the call fades the bounce toward $45,000, while a daily
-close above $50,000 would prove the buyers have genuinely taken control
-and the thesis is dead.
+The v2 entry faded the bounce toward $45,000 on a hawkish Fed and scored
+only 52.40% (round 1, #1003/2489): the market has already priced the hike,
+and the fade thesis ignored the new flow. The tape since then says the
+downside is floored, not open: the $46,000 area held twice and Monday
+brought the first ETF net inflow since Wednesday ($214M). With the Fed
+decision tomorrow resolving two days of consolidation pinned under $48,000,
+the path of least resistance is up — through the 7 December high of $48,767
+toward $49,500. A close below $46,000 kills the thesis outright.
 
 ## How to run
 
